@@ -1,0 +1,433 @@
+# 2026 시빅테크 컨퍼런스 페이지 (믹스온 /pages/conference-2026)
+#
+# 이 파일을 고친 뒤 `npm run build` 를 돌리면 dist/ 의 HTML이 새로 만들어집니다.
+# 비어 있는 값(~ 또는 "")은 화면에서 그 자리를 숨기거나 "준비 중"으로 보여 줍니다.
+# 빌드할 때 아직 채우지 않은 항목을 목록으로 알려 줍니다.
+
+eyebrow: 제5회 코드포코리아 시빅테크 컨퍼런스
+title: [‘다시’, 시빅해킹]
+kvAlt: "키비주얼: 길로 이어진 원 위에 사람들이 서 있고, 그 가운데에 입체 글자 ‘시빅해킹’이 서 있다. 글자 왼쪽 아래 바닥에는 ‘다시’ 모양의 그림자가 드리워 있다"
+
+# 첫 화면 왼쪽 아래 표
+facts:
+  - label: 일시
+    value: 2026.11.27 (금) 13:00–17:30
+    mono: true
+  - label: 장소
+    value: 하자센터 본관 999클럽
+  - label: 참가
+    value: 무료 · 100명
+  - label: 지금
+    value: 행사 종료 · 다시보기 공개 중
+    dot: true
+
+# 첫 화면 버튼. 지금은 둘 다 꺼 두었습니다. 다시 보이려면 아래 두 줄의 # 를 지우세요.
+#   primary   시간표로 내려가는 버튼
+#   secondary 행사 사진 버튼 (사진 구역이 꺼져 있으면 gallery.url 의 외부 주소로 갑니다)
+heroButtons:
+  # primary: 전체 발표 다시 보기
+  # secondary: 행사 사진
+
+# ── 주제 ─────────────────────────────────────────────
+theme:
+  label: 2026 주제
+  title: ‘다시’ 시빅해킹
+  paragraphs:
+    - 우리 사회에 필요한 변화는 저마다의 일상에서 다르게 보입니다. 정부와 공공기관이 미처 살피지 못한 문제도 있습니다. 시빅해킹은 시민들이 이런 문제를 직접 발견하고, 기술과 아이디어로 해결 방법을 만들어 가는 활동입니다.
+    - AI를 비롯해 누구나 활용할 수 있는 도구가 늘어나면서 시민이 직접 시도할 수 있는 일도 많아졌습니다. 이런 변화 속에서 우리는 어떤 문제를 해결할 수 있을까요? 더 많은 사람이 참여하고, 그 활동이 꾸준히 이어지려면 무엇이 필요할까요?
+    - 이번 컨퍼런스에서는 ‘다시 시빅해킹’을 주제로 시민이 만들어 갈 변화와 앞으로의 방향을 함께 이야기합니다. 하자센터와 함께 청소년들이 주변의 문제를 발견하고 해결 방법을 찾아보는 워크숍을 열고, 그 과정과 결과도 나눕니다.
+    - 시빅해킹이 처음인 분도 환영합니다. 이 자리가 누군가에게는 첫 참여의 계기가 되고, 이미 사회 문제를 해결하기 위해 애쓰는 분들에게는 새로운 활력이 되기를 바랍니다.
+
+# ── 시간표와 세션 ────────────────────────────────────
+timetable:
+  eyebrow: TIMETABLE · 2026.11.27
+  # intro: 제목 아래에 한 줄 설명을 넣고 싶으면 여기에 적습니다 (비우면 안 보입니다)
+
+# 영상 썸네일 아래에 적는 재생목록 이름과 주소 (주소는 유튜브에 올린 뒤 채웁니다)
+#   embed  true  = 세션 창 안에서 바로 재생합니다. 유튜브에서 영상마다 "퍼가기 허용"이 켜져 있어야 합니다.
+#          false = 누르면 유튜브가 새 탭으로 열립니다. (지금 영상들은 퍼가기가 꺼져 있어 false 로 둡니다)
+playlist:
+  label: YouTube · 시빅테크 컨퍼런스 2026 재생목록
+  url: ""
+  embed: false
+
+# 연사 프로필 사진(이름 첫 글자 동그라미 포함)을 보여 줄지. 지금은 빼 두었습니다.
+# true 로 바꾸면 연사 카드와 세션 창에 다시 나오고, people 의 photo 에 넣은 사진 주소가 쓰입니다.
+speakerPhotos: false
+
+# 세션 하나의 항목
+#   id        주소에 쓰는 이름. 세션 상세는 #session-<id> 로 열립니다. 한번 공개하면 바꾸지 마세요.
+#   kind      ops(운영 순서) | keynote | talk | case | dialogue
+#   people    연사 목록 (name, role, photo: 사진 주소)
+#             같은 이름이 여러 세션에 나오면 연사 구역에서는 카드 한 장으로 합쳐집니다.
+#   presenter 연사 이름 대신 보여 줄 발표 단체
+#   summary   세션 소개 2–4문장
+#   projects  소개된 프로젝트 (name, desc, url)
+#   video     published | pending | private | none
+#   youtube   유튜브 영상 ID (주소의 v= 뒤 11글자). video 가 published 일 때 필요합니다.
+#   slides    published | pending | none
+#   slidesUrl 발표 자료 주소. slides 가 published 일 때 필요합니다.
+#             페이지 안에서 펼쳐 보여 주지 않고, 누르면 내려받거나 새 탭으로 엽니다.
+#             · 파일 주소(.pdf .pptx .key .hwp .zip 등)  → "발표 자료 내려받기"
+#             · 그 밖의 주소(구글 슬라이드, 노션 등)     → "발표 자료 열기"
+#             여러 개이거나 이름을 바꾸고 싶으면 목록으로 적습니다.
+#               slidesUrl:
+#                 - url: https://…/keynote.pdf
+#                   label: 발표 자료 (PDF)
+#                 - url: https://docs.google.com/…
+#                   label: 구글 슬라이드로 보기
+sessions:
+  - id: registration
+    start: "13:00"
+    end: "13:30"
+    kind: ops
+    title: 등록
+
+  - id: opening
+    start: "13:30"
+    end: "13:45"
+    kind: ops
+    title: 개회
+
+  - id: keynote
+    start: "13:45"
+    end: "14:15"
+    kind: keynote
+    title: 한국 시빅해킹의 도전과 미래
+    people:
+      - name: 윤종수
+        role: 사단법인 코드 이사장 · 오픈데이터포럼 운영위원장
+    summary: ~
+    video: published
+    youtube: "qWDdhnCBgjU"
+    slides: published
+    slidesUrl: https://drive.google.com/file/d/1cjngUSUrDpGwNtwAolH7Lnc3yafH2haC/view
+
+  - id: ai-democracy
+    start: "14:15"
+    end: "14:30"
+    kind: talk
+    title: AI시대의 민주주의
+    people:
+      - name: 김의영
+        role: 서울대 정치외교학부 교수 · 국가인공지능전략위 민주주의 분과장
+    summary: ~
+    video: published
+    youtube: "yWtnedtk0as"
+    slides: none
+
+  - id: public-data
+    start: "14:30"
+    end: "14:45"
+    kind: talk
+    title: "시빅해킹과 공익데이터: 공익AI로의 발전"
+    people:
+      - name: 홍윤희
+        role: 사단법인 무의 이사장 · 국가인공지능전략위 사회분과 위원
+    summary: ~
+    video: published
+    youtube: "UA2lbwoVNuM"
+    slides: published
+    slidesUrl: https://drive.google.com/file/d/146ENeaJXX7J93mWqYq3vuge8zl4Wf261/view
+
+  - id: journalism
+    start: "14:45"
+    end: "15:00"
+    kind: talk
+    title: 데이터 저널리즘과 시빅해킹
+    people:
+      - name: 연다혜
+        role: 뉴스타파 기자 · 앵커
+    summary: ~
+    video: none
+    slides: none
+
+  - id: break
+    start: "15:00"
+    end: "15:20"
+    kind: ops
+    title: 휴식
+
+  - id: budget-archive
+    start: "15:20"
+    end: "15:30"
+    kind: case
+    title: 참여예산 제안 아카이브 구축 사례
+    people:
+      - name: 윤지철
+        role: 빠띠 공익데이터 실험실
+    summary: 여러 지자체의 주민참여예산 사업을 한데 모으는 아카이빙 프로젝트
+    video: published
+    youtube: "-mqqQBju-eg"
+    slides: published
+    slidesUrl: https://docs.google.com/presentation/d/1p0U_aED8egVuda0prCzFAWoyhKQcJQ6d/edit?rtpof=true&sd=true
+
+  - id: mood-matters
+    start: "15:30"
+    end: "15:40"
+    kind: case
+    title: 우리는 기분이 중요해
+    people:
+      - name: 김가현
+        role: 빠띠 공익데이터 실험실
+    summary: 정책을 경험한 주민의 감정과 기억을 함께 기록해 보는 실험
+    video: published
+    youtube: "KdUE4RzwosI"
+    slides: published
+    slidesUrl: https://drive.google.com/file/d/1wvu4_c32Ec8fPquWA2Gi4fMo_lxmKWL-/view
+
+  - id: hemap
+    start: "15:40"
+    end: "15:50"
+    kind: case
+    title: 헤맵
+    people:
+      - name: 김유나
+        role: 전국미디어센터협의회 모두의 AI 라운지
+    summary: 하차 지점부터 도착 승강장까지 한 화면으로 보는 AI 지하철 환승 안내
+    video: pending
+    slides: published
+    slidesUrl: https://docs.google.com/presentation/d/1gkxDpmYWCBLZtBW1nOjEPqIFY1_RLWyH/edit?rtpof=true&sd=true
+
+  - id: anseong-hankki
+    start: "15:50"
+    end: "16:00"
+    kind: case
+    title: 안성한끼
+    people:
+      - name: 최서진
+        role: 전국미디어센터협의회 모두의 AI 라운지
+    summary: 안성 새벽시장 배달·수령 중개와 AI 메뉴 추천
+    video: published
+    youtube: "9o-jLVlTzPQ"
+    slides: published
+    slidesUrl: https://docs.google.com/presentation/d/1fX3u8ahlldgr2ABhCV9cl9XuDjyJrppy/edit?rtpof=true&sd=true
+
+  - id: museum-hunters
+    start: "16:00"
+    end: "16:07"
+    kind: case
+    title: 박물관사냥꾼
+    people:
+      - name: 양찬우
+        role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
+    summary: 자녀를 둔 부모를 위한 박물관 등 공공시설 정보 제공 플랫폼
+    video: published
+    youtube: "miT1RBXvmgw"
+    slides: published
+    slidesUrl: https://docs.google.com/presentation/d/12GR9JWi8fChDTrH6SiOiPWQx553EPArh/edit?rtpof=true&sd=true
+
+  - id: home-me
+    start: "16:07"
+    end: "16:14"
+    kind: case
+    title: HOME-ME 호미
+    people:
+      - name: 유동우
+        role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
+      - name: 배현선
+        role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
+    summary: 이주 희망자에게 AI가 이주 전 과정을 지원하는 디지털 정착 플랫폼
+    video: published
+    youtube: "2nBbqDeNHbE"
+    slides: none
+
+  - id: senior-mind-care
+    start: "16:14"
+    end: "16:20"
+    kind: case
+    title: 정부·대학·현장이 함께 만든 시니어 마음 돌봄
+    people:
+      - name: 박동국
+        role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
+    summary: 요양원·데이케어센터의 초기 치매 시니어를 위한 미술활동 기반 AI 인지 프로그램
+    video: published
+    youtube: "0XcF5AWxEXU"
+    slides: none
+
+  - id: kiosk-for-all
+    start: "16:20"
+    end: "16:30"
+    kind: case
+    title: 모두의 키오스크
+    people:
+      - name: 김새롬
+        role: 코드포코리아
+    summary: 디지털 약자를 위한 키오스크 UX 개선
+    video: published
+    youtube: "Q_EqrYt-E2Q"
+    slides: published
+    slidesUrl: https://drive.google.com/file/d/1h4aY4flrdFGb5MtQ4HTmNrrwPFLudW-T/view
+
+  - id: my-bus
+    start: "16:30"
+    end: "16:40"
+    kind: case
+    title: "내 버스는 언제 올까?"
+    people:
+      - name: 최장현
+        role: 코드포코리아
+    summary: 버스를 마냥 기다리는 지역을 위한 저비용 버스정보시스템(BIS)
+    video: published
+    youtube: "ZuJC_02_Gzo"
+    slides: published
+    slidesUrl: https://drive.google.com/file/d/1StbFAJg5VMWlbbI6BxFFPvRSo44LLaUK/view
+
+  - id: jalhana
+    start: "16:40"
+    end: "16:50"
+    kind: case
+    title: "잘하나: 우리 지역 결정을 한눈에"
+    people:
+      - name: 정호엽
+        role: 주목할 만한 시빅테크 사례
+    summary: 복잡한 지방의회 결정을 쉽고 친절하게 풀어낸 지방의회 데이터 서비스
+    video: published
+    youtube: "PjYE_2PcMD8"
+    slides: published
+    slidesUrl: https://jalhana.com/business/pt/
+
+  - id: youth-camp
+    start: "16:50"
+    end: "17:00"
+    kind: case
+    title: 청소년 시빅해킹 캠프(워크숍) 결과 공유
+    people:
+      - name: 클루
+        role: 코드포코리아
+    summary: ""
+    video: none
+    slides: published
+    slidesUrl: https://github.com/Code-for-Korea/ai-civic-hacking-camp-kit
+
+  - id: dialogue
+    start: "17:00"
+    end: "17:20"
+    kind: dialogue
+    title: 다시 시빅해킹
+    people:
+      - name: 클루
+        role: 컨퍼런스 오거나이저
+      - name: 은수
+        role: 컨퍼런스 오거나이저
+      - name: 빵장
+        role: 컨퍼런스 오거나이저
+    summary: 시빅테크 컨퍼런스를 함께 연 오거나이저들이 ‘다시 시빅해킹’을 주제로 이야기를 나눕니다.
+    video: published
+    youtube: "2Be6JKR92Kw"
+    slides: none
+
+  - id: closing
+    start: "17:20"
+    end: "17:30"
+    kind: ops
+    title: 폐회
+
+# ── 행사 사진 ────────────────────────────────────────
+# 앞의 7장이 페이지에 보이고(모바일은 5장), 전체는 "사진 전체 보기"에서 봅니다.
+# 사진 파일은 용량이 커서 HTML에 넣지 않습니다. 올려 둔 주소를 적어 주세요.
+#   caption 사진 설명
+#   src     큰 사진 주소 (긴 변 1600px 권장)
+#   thumb   작은 사진 주소 (긴 변 480px 권장, 없으면 src 를 씁니다)
+#   credit  촬영자
+# src 가 없는 사진은 자리만 표시됩니다.
+#
+# gallery.show  false 면 사진 구역, 메뉴의 "사진", 크게 보기가 통째로 빠집니다.
+#               아래 photos 목록은 그대로 두었으니 true 로 바꾸면 다시 나옵니다.
+# gallery.url   사진을 올려 둔 다른 곳(앨범 등)의 주소. show 가 false 일 때 첫 화면의
+#               "행사 사진" 버튼이 이 주소를 새 탭으로 엽니다.
+#               비워 두면 버튼은 보이지만 눌리지 않습니다. 공개 전에 꼭 채워 주세요.
+gallery:
+  show: false
+  url: ""
+
+photos:
+  - caption: 키노트 · 윤종수
+  - caption: 등록 데스크
+  - caption: AI시대의 민주주의 · 김의영
+  - caption: 시빅해킹과 공익데이터 · 홍윤희
+  - caption: 데이터 저널리즘과 시빅해킹 · 연다혜
+  - caption: 쉬는 시간 네트워킹
+  - caption: 대담 · 다시 시빅해킹
+  - caption: 개회
+  - caption: 빠띠 사례 발표
+  - caption: 미디어센터 사례 발표
+  - caption: 민관협력 사례 발표
+  - caption: 코드포코리아 프로젝트 발표
+  - caption: 잘하나 소개
+  - caption: 청소년 워크숍 발표
+  - caption: 질의응답
+  - caption: 행사장 전경
+  - caption: 발표 자료를 보는 참가자
+  - caption: 청소년 참가자 단체
+  - caption: 오거나이저
+  - caption: 자원봉사자
+  - caption: 폐회
+  - caption: 단체 사진
+  - caption: 행사장 입구
+  - caption: 뒤풀이
+
+# ── 함께한 곳 ────────────────────────────────────────
+#   logo  assets/ 폴더의 파일 이름
+#   url   단체 누리집. 비워 두면 카드가 링크 없이 보입니다.
+#   size  로고 높이(px) [첫 화면 PC, 첫 화면 모바일, 카드 PC, 카드 모바일]
+#         로고마다 여백과 글자 크기가 달라서 눈으로 맞춘 값입니다.
+partners:
+  intro: 시빅테크 컨퍼런스 2026을 함께 만든 단체들입니다
+  hosts:
+    - name: 코드포코리아
+      logo: logo-c4k.png
+      url: https://codefor.kr/
+      size: [52, 40, 50, 30]
+    - name: 하자센터
+      logo: logo-haja.png
+      url: https://haja.net/
+      size: [48, 38, 46, 28]
+    - name: 빠띠
+      logo: logo-parti.png
+      url: ""
+      size: [43, 34, 42, 26]
+    - name: 전국미디어센터협의회
+      logo: logo-kmcf.png
+      url: ""
+      size: [36, 25, 34, 20]
+  sponsors:
+    - name: 정보통신산업진흥원(NIPA)
+      logo: logo-nipa.png
+      url: https://www.nipa.kr/
+      size: [46, 40, 42, 30]
+    - name: 오픈업 센터
+      logo: logo-openup.png
+      url: ""
+      size: [32, 26, 30, 20]
+    - name: 한국클라우드컴퓨팅연구조합
+      logo: logo-cccr.png
+      url: ""
+      size: [29, 24, 28, 18]
+
+# ── 오시는 길 ────────────────────────────────────────
+venue:
+  heading: 오시는 길 · 행사 정보
+  place: 하자센터 본관 999클럽
+  mapUrl: https://map.kakao.com/link/search/하자센터
+  # 페이지에 넣는 오픈스트리트맵. lat·lon 은 장소의 위도·경도, span 은 보이는 범위(작을수록 확대).
+  # 이 항목을 지우면 지도 대신 그림 지도만 보입니다.
+  map:
+    lat: 37.5251401
+    lon: 126.9032761
+    span: 0.004
+  # "밋앤핵 공지 원문" 버튼은 빼 두었습니다. 아래 줄의 # 를 지우면 다시 나옵니다.
+  # noticeUrl: https://codefor.kr/posts/LKt7BkY
+  info:
+    - label: 일시
+      lines: ["2026년 11월 27일 (금)", "오후 1시 – 5시 30분"]
+    - label: 장소
+      lines: [하자센터 본관 999클럽, 서울특별시 영등포구 영신로 200]
+    - label: 대상
+      lines: [시빅테크에 관심 있는 누구나 · 참가비 무료]
+
+# show: false 면 맨 아래 "지난 컨퍼런스" 구역이 보이지 않습니다.
+# 지난 회차 기록(content/editions.yaml)을 정리한 뒤 true 로 바꿔 주세요.
+archive:
+  show: false
+  intro: 회차별 주제와 자료는 시빅테크 컨퍼런스 소개 페이지에 모아 둡니다

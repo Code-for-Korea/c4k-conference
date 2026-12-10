@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# claude.ai 아티팩트용 미리보기. npm run artifact 로 다시 만듭니다.
+artifact/

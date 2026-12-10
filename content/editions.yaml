@@ -1,0 +1,43 @@
+# 회차 목록. 2026 페이지의 "지난 컨퍼런스"와 소개 페이지의 연표가 이 파일을 함께 씁니다.
+# 아직 모르는 값은 비워 두면(~) "기록을 정리하고 있어요"로 보입니다.
+#
+#   no      회차 이름
+#   year    연도
+#   theme   주제
+#   meta    날짜 · 장소 같은 한 줄 정보
+#   links   그 회차에 있는 기록 종류 (작은 표시로만 보입니다)
+#   page    site.config.mjs 의 pages 키. 있으면 카드가 그 페이지로 연결됩니다.
+#   url     page 대신 직접 주소를 쓸 때
+#   current 올해 회차면 true
+
+- no: 제5회
+  year: "2026"
+  theme: ‘다시’ 시빅해킹
+  meta: 11월 27일 · 하자센터 본관 999클럽 · 세션 16개
+  links: [시간표, 발표 영상·자료]
+  page: conference2026
+  current: true
+
+- no: 제4회
+  year: ~
+  theme: ~
+  meta: ~
+  links: []
+
+- no: 제3회
+  year: ~
+  theme: ~
+  meta: ~
+  links: []
+
+- no: 제2회
+  year: ~
+  theme: ~
+  meta: ~
+  links: []
+
+- no: 제1회
+  year: ~
+  theme: ~
+  meta: ~
+  links: []

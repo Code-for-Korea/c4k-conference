@@ -1,0 +1,18 @@
+{
+  "name": "c4k-conference",
+  "version": "0.1.0",
+  "private": true,
+  "description": "코드포코리아 시빅테크 컨퍼런스 페이지 (MixOn HTML 블록용)",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/dev.mjs",
+    "artifact": "node tools/artifact.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}
