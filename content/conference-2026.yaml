@@ -416,11 +416,11 @@ partners:
       size: [48, 38, 46, 28]
     - name: 빠띠
       logo: logo-parti.png
-      url: ""
+      url: https://coop.campaigns.do/
       size: [43, 34, 42, 26]
     - name: 전국미디어센터협의회
       logo: logo-kmcf.png
-      url: ""
+      url: https://www.krmedia.org/
       size: [36, 25, 34, 20]
   sponsors:
     - name: 정보통신산업진흥원(NIPA)
@@ -429,11 +429,11 @@ partners:
       size: [46, 40, 42, 30]
     - name: 오픈업 센터
       logo: logo-openup.png
-      url: ""
+      url: https://www.oss.kr/
       size: [32, 26, 30, 20]
     - name: 한국클라우드컴퓨팅연구조합
       logo: logo-cccr.png
-      url: ""
+      url: http://www.cccr.or.kr/
       size: [29, 24, 28, 18]
 
 # ── 오시는 길 ────────────────────────────────────────
