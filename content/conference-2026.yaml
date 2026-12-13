@@ -370,6 +370,7 @@ photos:
   - { file: 데이터 저널리즘과 시빅해킹-연다혜1.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
   - { file: 데이터 저널리즘과 시빅해킹-연다혜2.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
   - { file: 데이터 저널리즘과 시빅해킹-연다혜3.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
+  - { file: 사회2.jpg, caption: 질의응답 · 사회 }
   - { file: 질문.jpg, caption: 질의응답 }
   # 15:00 휴식
   - { file: 네트워킹1.jpg, caption: 휴식 · 네트워킹 }
@@ -378,7 +379,6 @@ photos:
   - { file: 네트워킹4.jpg, caption: 휴식 · 네트워킹 }
   # 15:20 사례 발표
   - { file: 사회3.jpg, caption: 사례 발표 · 사회 }
-  - { file: 사회2.jpg, caption: 사례 발표 · 사회 }
   - { file: 참여예산 제안 아카이브 구축 사례-윤지철.jpg, caption: 참여예산 제안 아카이브 구축 사례 · 윤지철 }
   - { file: 우리는 기분이 중요해-김가현.jpg, caption: 우리는 기분이 중요해 · 김가현 }
   - { file: 헤맵-김유나1.jpg, caption: 헤맵 · 김유나 }

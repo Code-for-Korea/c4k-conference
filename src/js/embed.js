@@ -139,10 +139,6 @@
     var it = items[idx];
     m.querySelector('[data-c4kc-count]').textContent = idx + 1 + ' / ' + items.length;
     m.querySelector('[data-c4kc-cap]').textContent = it.getAttribute('data-caption') || '';
-    var dl = m.querySelector('[data-c4kc-dl]');
-    var src = it.getAttribute('data-src');
-    dl.hidden = !src;
-    if (src) dl.href = src;
     all(m, '.c4kc-lb-th').forEach(function (th, i) {
       if (i === idx) {
         th.setAttribute('aria-current', 'true');

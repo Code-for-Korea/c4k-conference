@@ -407,7 +407,7 @@ function lightbox(d) {
 <div class="c4kc-lbox">
 <div class="c4kc-lb-top">
 <p class="c4kc-lb-ttl"><span class="c4kc-lb-count" data-c4kc-count>행사 사진 ${total}장</span><span class="c4kc-lb-cap" data-c4kc-cap aria-live="polite"></span></p>
-<span class="c4kc-lb-acts"><a class="c4kc-btn c4kc-btn-g c4kc-btn-s c4kc-jsonly" data-c4kc-dl href="#" download hidden>원본 내려받기</a><a class="c4kc-ibtn c4kc-ibtn-d" href="#gallery" data-turbo="false" data-c4kc-close data-c4kc-focus aria-label="닫기">${icon('close')}</a></span>
+<span class="c4kc-lb-acts"><a class="c4kc-ibtn c4kc-ibtn-d" href="#gallery" data-turbo="false" data-c4kc-close data-c4kc-focus aria-label="닫기">${icon('close')}</a></span>
 </div>
 <div class="c4kc-lb-stage">
 <button type="button" class="c4kc-ibtn c4kc-ibtn-d c4kc-lb-prev c4kc-jsonly" data-c4kc-step="-1" aria-label="이전 사진">${icon('left')}</button>
