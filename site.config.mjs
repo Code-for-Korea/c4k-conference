@@ -9,6 +9,16 @@ export default {
   assets: process.env.C4K_ASSET_BASE ? 'url' : 'inline',
   assetBaseUrl: (process.env.C4K_ASSET_BASE || '').replace(/\/+$/, ''),
 
+  // 행사 사진. 사진은 HTML에 넣지 않고 주소로 불러옵니다.
+  //   npm run photos 가 images/ 의 원본을 줄여 photos/ 에 만듭니다(파일 이름은 내용에서 만든 해시).
+  //   baseUrl 은 그 photos/ 폴더가 올라가 있는 주소입니다. 기본값은 이 저장소를 jsDelivr 로 내보내는 주소라서
+  //   photos/ 를 GitHub main 브랜치에 올리면 바로 보입니다. 다른 곳(믹스온 파일함 등)에 올렸다면
+  //   C4K_PHOTO_BASE=https://…/photos npm run build 처럼 주소를 바꿔 빌드합니다.
+  //   미리보기(npm run dev)는 이 값과 상관없이 내 컴퓨터의 photos/ 를 씁니다.
+  photos: {
+    baseUrl: (process.env.C4K_PHOTO_BASE || 'https://cdn.jsdelivr.net/gh/Code-for-Korea/c4k-conference@main/photos').replace(/\/+$/, ''),
+  },
+
   // 믹스온에 만든 페이지 주소. 페이지끼리 서로 이 주소로 연결합니다.
   pages: {
     conference2026: '/pages/conference-2026',

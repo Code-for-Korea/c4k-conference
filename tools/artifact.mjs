@@ -6,9 +6,10 @@
 //   · 오픈스트리트맵 → 뺌 (그림 지도와 "지도 열기" 링크가 대신 보입니다)
 //   · Pretendard     → 아티팩트가 허용하는 주소(cdn.jsdelivr.net/npm)
 //   · 세션 링크 복사 → 숨김 (아티팩트 안의 주소는 바깥에서 열리지 않습니다)
+//   · 행사 사진      → artifact/photos/ 에 복사한 파일
 // 믹스온에 붙여 넣는 dist/*.embed.html 은 바뀌지 않습니다.
 
-import { writeFile, mkdir, access, rm } from 'node:fs/promises';
+import { writeFile, mkdir, access, rm, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { build } from './build.mjs';
@@ -37,7 +38,10 @@ async function thumb(id) {
 async function convert(html, name, title) {
   const ids = [...new Set([...html.matchAll(/https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\/hqdefault\.jpg/g)].map((m) => m[1]))];
   for (const id of ids) await thumb(id);
+  const photos = [...new Set([...html.matchAll(/\.\.\/photos\/([0-9a-f]{10}(?:-s)?\.jpg)/g)].map((m) => m[1]))];
+  for (const f of photos) await copyFile(path.join(ROOT, 'photos', f), path.join(OUT, 'photos', f));
   return html
+    .replaceAll('../photos/', 'photos/')
     .replace(/https:\/\/i\.ytimg\.com\/vi\/([\w-]{11})\/hqdefault\.jpg/g, 'thumbs/$1.jpg')
     .replace(/<iframe class="c4kc-map-frame"[^>]*><\/iframe>/g, '')
     .replace(/<button type="button" class="c4kc-map-on[^>]*>[\s\S]*?<\/button>/g, '')
@@ -49,6 +53,8 @@ async function convert(html, name, title) {
 
 const { files } = await build();
 await mkdir(path.join(OUT, 'thumbs'), { recursive: true });
+await rm(path.join(OUT, 'photos'), { recursive: true, force: true });
+await mkdir(path.join(OUT, 'photos'), { recursive: true });
 const pages = {
   'index.html': [files['preview/conference-2026.html'], '시빅테크 컨퍼런스 2026 · 미리보기'],
 };

@@ -37,7 +37,7 @@ const slideFile = (item) => {
     : { url: it.url, download: false, label: it.label || '발표 자료 열기', note: host ? `${host} · 새 탭에서 열립니다` : '새 탭에서 열립니다' };
 };
 
-export function prepareConference(raw, editions, config) {
+export function prepareConference(raw, editions, config, photoFiles = {}) {
   const warn = [];
   const sessions = raw.sessions.map((s) => {
     const ops = s.kind === 'ops';
@@ -108,8 +108,22 @@ export function prepareConference(raw, editions, config) {
 
   const g = raw.gallery || {};
   const gallery = { show: g.show !== false, url: g.url || '' };
-  const photos = (raw.photos || []).map((p, i) => ({ ...p, n: i + 1, thumb: p.thumb || p.src || '' }));
-  const noFile = photos.filter((p) => !p.src).length;
+  // file 로 적은 사진은 npm run photos 가 만든 photos/photos.json 에서 주소와 크기를 찾습니다.
+  // src·thumb 주소를 직접 적은 사진은 그대로 씁니다.
+  const base = (config.photos && config.photos.baseUrl) || '';
+  const noBuilt = [];
+  const photos = (raw.photos || []).map((p, i) => {
+    const out = { ...p, n: i + 1 };
+    if (p.file && !p.src) {
+      const m = photoFiles[p.file.normalize('NFC')];
+      if (m) Object.assign(out, { src: `${base}/${m.id}.jpg`, thumb: `${base}/${m.id}-s.jpg`, w: m.w, h: m.h });
+      else noBuilt.push(p.file);
+    }
+    out.thumb = out.thumb || out.src || '';
+    return out;
+  });
+  if (gallery.show && noBuilt.length) warn.push(`사진 ${noBuilt.length}장의 웹용 파일이 없습니다. npm run photos 를 돌려 주세요 (${noBuilt.slice(0, 3).join(', ')}${noBuilt.length > 3 ? ' 등' : ''})`);
+  const noFile = photos.filter((p) => !p.src && !p.file).length;
   if (!gallery.show && !gallery.url && raw.heroButtons && raw.heroButtons.secondary) warn.push('행사 사진 주소(gallery.url)가 없어 첫 화면의 "행사 사진" 버튼이 눌리지 않습니다');
   if (gallery.show && noFile) warn.push(`사진 ${photos.length}장 가운데 ${noFile}장에 파일 주소(src)가 없어 자리만 표시됩니다`);
 

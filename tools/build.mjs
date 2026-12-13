@@ -132,6 +132,8 @@ export async function build() {
   const editions = YAML.parse(await read('content', 'editions.yaml'));
   const confRaw = YAML.parse(await read('content', 'conference-2026.yaml'));
   const aboutRaw = YAML.parse(await read('content', 'about.yaml'));
+  // npm run photos 가 만든 사진 목록. 아직 없으면 빈 목록으로 두고 빌드가 알려 줍니다.
+  const photoFiles = JSON.parse(await read('photos', 'photos.json').catch(() => '{}'));
 
   const baseCss = await read('src', 'css', 'base.css');
   const confCss = await read('src', 'css', 'conference.css');
@@ -139,10 +141,15 @@ export async function build() {
   const js = await read('src', 'js', 'embed.js');
 
   // 미리보기에서는 페이지끼리 서로의 미리보기 파일로 연결합니다.
-  const previewConfig = { ...config, pages: { conference2026: './conference-2026.html', about: './civic-tech-conference.html' } };
+  // 사진도 미리보기에서는 내 컴퓨터의 photos/ 를 씁니다(npm run dev 가 /photos/ 로 내어 줍니다).
+  const previewConfig = {
+    ...config,
+    pages: { conference2026: './conference-2026.html', about: './civic-tech-conference.html' },
+    photos: { ...config.photos, baseUrl: '../photos' },
+  };
 
   const withAbout = !config.publish || config.publish.about !== false;
-  const conf = prepareConference(confRaw, editions, config);
+  const conf = prepareConference(confRaw, editions, config, photoFiles);
   const about = prepareAbout(aboutRaw, editions, config);
   const confImg = await imageCss(config, conf.logos);
   const aboutImg = await imageCss(config, []);
@@ -151,7 +158,7 @@ export async function build() {
     conference: fragment({
       name: '2026 컨퍼런스',
       css: minifyCss(baseCss + confCss) + confImg,
-      html: renderConference(prepareConference(confRaw, editions, cfg), cfg),
+      html: renderConference(prepareConference(confRaw, editions, cfg, photoFiles), cfg),
       js,
     }),
     about: fragment({
@@ -200,6 +207,7 @@ ${withAbout ? '<li><a href="./civic-tech-conference.html">시빅테크 컨퍼런
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { config, files, warn } = await build();
   console.log(`그림 넣는 방식: ${config.assets === 'url' ? '주소 (' + config.assetBaseUrl + ')' : 'HTML 안에 포함'}`);
+  console.log(`사진 주소: ${config.photos.baseUrl}/`);
   console.log('\n믹스온에 붙여 넣을 파일');
   for (const name of Object.keys(files).filter((n) => n.endsWith('.embed.html'))) console.log(`  dist/${name}  ${kb(files[name])}`);
   console.log('\n미리보기: npm run dev');
