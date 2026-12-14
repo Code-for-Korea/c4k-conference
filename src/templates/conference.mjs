@@ -177,9 +177,17 @@ ${who}
 
 /* ── 사진 ──────────────────────────────────────────── */
 
+// 사진 크기(가로·세로)를 알면 작은 사진의 크기를 미리 적어 둡니다. 불러오는 동안 칸이 흔들리지 않습니다.
+const thumbSize = (p) => {
+  if (!p.w || !p.h) return '';
+  const k = 640 / Math.max(p.w, p.h);
+  return ` width="${Math.round(p.w * k)}" height="${Math.round(p.h * k)}"`;
+};
+
+// 사진은 시간표 순서대로 모두 보여 줍니다. 누르면 그 사진부터 크게 보며 넘겨 볼 수 있습니다.
 function gallery(d) {
   const tile = (p) => `<li><a class="c4kc-ph${p.thumb ? ' has-img' : ''}" href="#photo-${p.n}" data-turbo="false" aria-label="${e(p.caption)} 사진 크게 보기">
-${p.thumb ? `<img src="${e(p.thumb)}" alt="" loading="lazy" decoding="async">` : icon('photo', 'c4kc-ph-ic')}
+${p.thumb ? `<img src="${e(p.thumb)}" alt=""${thumbSize(p)} loading="lazy" decoding="async">` : icon('photo', 'c4kc-ph-ic')}
 <span class="c4kc-ph-cap">${e(p.caption)}</span>
 </a></li>`;
   return `<section class="c4kc-sec c4kc-gal-sec" id="gallery" aria-labelledby="c4kc-gal-h">
@@ -188,11 +196,11 @@ ${p.thumb ? `<img src="${e(p.thumb)}" alt="" loading="lazy" decoding="async">` :
 <div class="c4kc-hd">
 <p class="c4kc-eb c4kc-eb-d">PHOTOS</p>
 <h2 class="c4kc-h2 c4kc-h2-d" id="c4kc-gal-h">행사 사진</h2>
-<p class="c4kc-sub c4kc-sub-d">사진을 누르면 크게 볼 수 있어요</p>
+<p class="c4kc-sub c4kc-sub-d">행사 순서대로 모았어요. 사진을 누르면 크게 보며 넘겨 볼 수 있어요</p>
 </div>
-<a href="#photos" data-turbo="false" class="c4kc-btn c4kc-btn-g c4kc-gal-all">${icon('grid')}사진 전체 보기 · ${d.photos.length}장</a>
+<a href="#photo-1" data-turbo="false" class="c4kc-btn c4kc-btn-g c4kc-gal-all">${icon('photo')}슬라이드로 보기 · ${d.photos.length}장</a>
 </div>
-<ul class="c4kc-gal">${each(d.photos.slice(0, 7), tile)}</ul>
+<ul class="c4kc-gal">${each(d.photos, tile)}</ul>
 </div>
 </section>`;
 }
@@ -388,7 +396,7 @@ function lightbox(d) {
   const total = d.photos.length;
   const item = (p) => `<li class="c4kc-lb-item" id="photo-${p.n}" data-caption="${e(p.caption)}"${p.src ? ` data-src="${e(p.src)}"` : ''}>
 <figure class="c4kc-lb-fig">
-<div class="c4kc-lb-frame">${p.src ? `<img src="${e(p.src)}" alt="${e(p.caption)}" loading="lazy" decoding="async">` : icon('photo', 'c4kc-lb-ic')}${when(p.credit, () => `<span class="c4kc-lb-credit">촬영 ${e(p.credit)}</span>`)}</div>
+<div class="c4kc-lb-frame"${p.w && p.h ? ` style="--c4kc-ar:${(p.w / p.h).toFixed(4)}"` : ''}>${p.src ? `<img src="${e(p.src)}" alt="${e(p.caption)}" loading="lazy" decoding="async">` : icon('photo', 'c4kc-lb-ic')}${when(p.credit, () => `<span class="c4kc-lb-credit">촬영 ${e(p.credit)}</span>`)}</div>
 <figcaption class="c4kc-lb-figcap c4kc-nojs">${p.n} / ${total} · ${e(p.caption)}</figcaption>
 </figure>
 </li>`;
@@ -399,7 +407,7 @@ function lightbox(d) {
 <div class="c4kc-lbox">
 <div class="c4kc-lb-top">
 <p class="c4kc-lb-ttl"><span class="c4kc-lb-count" data-c4kc-count>행사 사진 ${total}장</span><span class="c4kc-lb-cap" data-c4kc-cap aria-live="polite"></span></p>
-<span class="c4kc-lb-acts"><a class="c4kc-btn c4kc-btn-g c4kc-btn-s c4kc-jsonly" data-c4kc-dl href="#" download hidden>원본 내려받기</a><a class="c4kc-ibtn c4kc-ibtn-d" href="#gallery" data-turbo="false" data-c4kc-close data-c4kc-focus aria-label="닫기">${icon('close')}</a></span>
+<span class="c4kc-lb-acts"><a class="c4kc-ibtn c4kc-ibtn-d" href="#gallery" data-turbo="false" data-c4kc-close data-c4kc-focus aria-label="닫기">${icon('close')}</a></span>
 </div>
 <div class="c4kc-lb-stage">
 <button type="button" class="c4kc-ibtn c4kc-ibtn-d c4kc-lb-prev c4kc-jsonly" data-c4kc-step="-1" aria-label="이전 사진">${icon('left')}</button>

@@ -324,48 +324,79 @@ sessions:
     title: 폐회
 
 # ── 행사 사진 ────────────────────────────────────────
-# 앞의 7장이 페이지에 보이고(모바일은 5장), 전체는 "사진 전체 보기"에서 봅니다.
-# 사진 파일은 용량이 커서 HTML에 넣지 않습니다. 올려 둔 주소를 적어 주세요.
+# 시간표 순서대로 놓았습니다. 사진 구역에 모두 보이고, 누르면 크게 보며 넘겨 볼 수 있습니다.
+#   file    images/ 폴더의 원본 파일 이름
 #   caption 사진 설명
-#   src     큰 사진 주소 (긴 변 1600px 권장)
-#   thumb   작은 사진 주소 (긴 변 480px 권장, 없으면 src 를 씁니다)
-#   credit  촬영자
-# src 가 없는 사진은 자리만 표시됩니다.
+#   credit  촬영자 (적으면 크게 볼 때 사진 왼쪽 아래에 나옵니다)
+#
+# 원본은 용량이 커서 그대로 쓰지 않습니다. 사진을 더하거나 바꾼 뒤에는
+#   npm run photos
+# 를 돌려 photos/ 폴더에 웹용 사진(큰 사진 1600px, 작은 사진 640px)을 만들고 빌드합니다.
+# 페이지가 사진을 불러오는 주소는 site.config.mjs 의 photos.baseUrl 에서 정합니다.
 #
 # gallery.show  false 면 사진 구역, 메뉴의 "사진", 크게 보기가 통째로 빠집니다.
-#               아래 photos 목록은 그대로 두었으니 true 로 바꾸면 다시 나옵니다.
 # gallery.url   사진을 올려 둔 다른 곳(앨범 등)의 주소. show 가 false 일 때 첫 화면의
 #               "행사 사진" 버튼이 이 주소를 새 탭으로 엽니다.
-#               비워 두면 버튼은 보이지만 눌리지 않습니다. 공개 전에 꼭 채워 주세요.
 gallery:
-  show: false
+  show: true
   url: ""
 
 photos:
-  - caption: 키노트 · 윤종수
-  - caption: 등록 데스크
-  - caption: AI시대의 민주주의 · 김의영
-  - caption: 시빅해킹과 공익데이터 · 홍윤희
-  - caption: 데이터 저널리즘과 시빅해킹 · 연다혜
-  - caption: 쉬는 시간 네트워킹
-  - caption: 대담 · 다시 시빅해킹
-  - caption: 개회
-  - caption: 빠띠 사례 발표
-  - caption: 미디어센터 사례 발표
-  - caption: 민관협력 사례 발표
-  - caption: 코드포코리아 프로젝트 발표
-  - caption: 잘하나 소개
-  - caption: 청소년 워크숍 발표
-  - caption: 질의응답
-  - caption: 행사장 전경
-  - caption: 발표 자료를 보는 참가자
-  - caption: 청소년 참가자 단체
-  - caption: 오거나이저
-  - caption: 자원봉사자
-  - caption: 폐회
-  - caption: 단체 사진
-  - caption: 행사장 입구
-  - caption: 뒤풀이
+  # 13:00 등록
+  - { file: 포스터.jpg, caption: 등록 · 행사 포스터 }
+  - { file: 등록.jpg, caption: 등록 }
+  - { file: 등록2.jpg, caption: 등록 }
+  - { file: 굿즈.jpg, caption: 등록 · 굿즈 }
+  - { file: 굿즈2.jpg, caption: 등록 · 굿즈 }
+  # 13:30 개회
+  - { file: 사회.jpg, caption: 개회 · 사회 }
+  - { file: 개회-코드포코리아.jpg, caption: 개회 · 코드포코리아 인사 }
+  - { file: 개회-하자센터.jpg, caption: 개회 · 하자센터 인사 }
+  - { file: 관객0.jpg, caption: 참가자 }
+  # 13:45 키노트
+  - { file: 한국 시빅해킹의 도전과 미래-윤종수1.jpg, caption: 키노트 · 한국 시빅해킹의 도전과 미래 · 윤종수 }
+  - { file: 한국 시빅해킹의 도전과 미래-윤종수2.jpg, caption: 키노트 · 한국 시빅해킹의 도전과 미래 · 윤종수 }
+  - { file: 한국 시빅해킹의 도전과 미래-윤종수3.jpg, caption: 키노트 · 한국 시빅해킹의 도전과 미래 · 윤종수 }
+  - { file: 관객1.jpg, caption: 참가자 }
+  # 14:15 발표
+  - { file: AI시대의 민주주의-김의영1.jpg, caption: AI시대의 민주주의 · 김의영 }
+  - { file: AI시대의 민주주의-김의영2.jpg, caption: AI시대의 민주주의 · 김의영 }
+  - { file: AI시대의 민주주의-김의영3.jpg, caption: AI시대의 민주주의 · 김의영 }
+  - { file: 관객5.jpg, caption: 참가자 }
+  - { file: 시빅해킹과 공익데이터 공익AI로의 발전-홍윤희1.jpg, caption: "시빅해킹과 공익데이터: 공익AI로의 발전 · 홍윤희" }
+  - { file: 시빅해킹과 공익데이터 공익AI로의 발전-홍윤희2.jpg, caption: "시빅해킹과 공익데이터: 공익AI로의 발전 · 홍윤희" }
+  - { file: 시빅해킹과 공익데이터 공익AI로의 발전-홍윤희3.jpg, caption: "시빅해킹과 공익데이터: 공익AI로의 발전 · 홍윤희" }
+  - { file: 관객2.jpg, caption: 참가자 }
+  - { file: 데이터 저널리즘과 시빅해킹-연다혜1.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
+  - { file: 데이터 저널리즘과 시빅해킹-연다혜2.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
+  - { file: 데이터 저널리즘과 시빅해킹-연다혜3.jpg, caption: 데이터 저널리즘과 시빅해킹 · 연다혜 }
+  - { file: 사회2.jpg, caption: 질의응답 · 사회 }
+  - { file: 질문.jpg, caption: 질의응답 }
+  # 15:00 휴식
+  - { file: 네트워킹1.jpg, caption: 휴식 · 네트워킹 }
+  - { file: 네트워킹2.jpg, caption: 휴식 · 네트워킹 }
+  - { file: 네트워킹3.jpg, caption: 휴식 · 네트워킹 }
+  - { file: 네트워킹4.jpg, caption: 휴식 · 네트워킹 }
+  # 15:20 사례 발표
+  - { file: 사회3.jpg, caption: 사례 발표 · 사회 }
+  - { file: 참여예산 제안 아카이브 구축 사례-윤지철.jpg, caption: 참여예산 제안 아카이브 구축 사례 · 윤지철 }
+  - { file: 우리는 기분이 중요해-김가현.jpg, caption: 우리는 기분이 중요해 · 김가현 }
+  - { file: 헤맵-김유나1.jpg, caption: 헤맵 · 김유나 }
+  - { file: 안성한끼-최서진1.jpg, caption: 안성한끼 · 최서진 }
+  - { file: 관객3.jpg, caption: 참가자 }
+  - { file: 박물관사냥꾼-양찬우2.jpg, caption: 박물관사냥꾼 · 양찬우 }
+  - { file: HOME-ME 호미-유동우.jpg, caption: HOME-ME 호미 · 유동우 }
+  - { file: 정부대학현장이 함께 만든 시니어 마음 돌봄-박동국.jpg, caption: 정부·대학·현장이 함께 만든 시니어 마음 돌봄 · 박동국 }
+  - { file: 관객4.jpg, caption: 참가자 }
+  - { file: 모두의키오스크-김새롬.jpg, caption: 모두의 키오스크 · 김새롬 }
+  - { file: 내 버스는 언제 올까?-최장현1.jpg, caption: 내 버스는 언제 올까? · 최장현 }
+  - { file: 내 버스는 언제 올까?-최장현2.jpg, caption: 내 버스는 언제 올까? · 최장현 }
+  - { file: 잘하나 우리 지역 결정을 한눈에-정호엽1.jpg, caption: "잘하나: 우리 지역 결정을 한눈에 · 정호엽" }
+  # 17:00 대담
+  - { file: 대담.jpg, caption: 대담 · 다시 시빅해킹 }
+  # 17:20 폐회
+  - { file: 단체사진1.jpg, caption: 폐회 · 단체 사진 }
+  - { file: 단체사진2.jpg, caption: 폐회 · 단체 사진 }
 
 # ── 함께한 곳 ────────────────────────────────────────
 #   logo  assets/ 폴더의 파일 이름
@@ -385,11 +416,11 @@ partners:
       size: [48, 38, 46, 28]
     - name: 빠띠
       logo: logo-parti.png
-      url: ""
+      url: https://coop.campaigns.do/
       size: [43, 34, 42, 26]
     - name: 전국미디어센터협의회
       logo: logo-kmcf.png
-      url: ""
+      url: https://www.krmedia.org/
       size: [36, 25, 34, 20]
   sponsors:
     - name: 정보통신산업진흥원(NIPA)
@@ -398,11 +429,11 @@ partners:
       size: [46, 40, 42, 30]
     - name: 오픈업 센터
       logo: logo-openup.png
-      url: ""
+      url: https://www.oss.kr/
       size: [32, 26, 30, 20]
     - name: 한국클라우드컴퓨팅연구조합
       logo: logo-cccr.png
-      url: ""
+      url: http://www.cccr.or.kr/
       size: [29, 24, 28, 18]
 
 # ── 오시는 길 ────────────────────────────────────────

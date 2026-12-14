@@ -17,6 +17,8 @@
 npm install
 ```
 
+사진을 줄이는 `npm run photos` 는 `sharp` 를 씁니다. `npm install` 이 함께 깔아 줍니다.
+
 Node.js 18 이상이 필요합니다.
 
 ## 내용 고치기
@@ -43,7 +45,7 @@ npm run build
 
 - **영상 공개**: 세션의 `video: published` 로 두고 `youtube:` 에 영상 ID(주소의 `v=` 뒤 11글자)를 넣습니다. 지금은 `playlist.embed: false` 라서 영상을 누르면 유튜브가 새 탭으로 열립니다. 유튜브 스튜디오에서 영상마다 "퍼가기 허용"을 켠 뒤 `embed: true` 로 바꾸면 세션 창 안에서 바로 재생됩니다. 퍼가기가 꺼진 채로 `true` 로 두면 "동영상을 재생할 수 없음"만 보입니다.
 - **발표 자료 공개**: `slides: published` 와 `slidesUrl:` 에 주소를 넣습니다. 자료는 페이지 안에서 보여 주지 않습니다. 파일 주소(.pdf, .pptx 등)면 "발표 자료 내려받기", 그 밖의 주소(구글 슬라이드, 노션 등)면 "발표 자료 열기" 줄이 세션 창에 나옵니다. 여러 개를 넣거나 줄 이름을 바꾸는 방법은 YAML 위쪽 설명에 있습니다. 파일이 codefor.kr 이 아닌 다른 곳에 있으면 브라우저에 따라 내려받는 대신 새 탭에서 열릴 수 있습니다.
-- **사진**: `photos` 의 각 항목에 `src`(큰 사진), `thumb`(작은 사진) 주소를 넣습니다. 사진 파일은 HTML에 넣지 않으니 믹스온 파일함 같은 곳에 올린 주소가 필요합니다. 지금은 `gallery.show: false` 로 사진 구역을 꺼 두었습니다. `true` 로 바꾸면 사진 구역과 메뉴가 다시 나옵니다. 사진을 외부 앨범으로 뺄 때는 `gallery.url` 에 그 주소를 넣고 첫 화면의 "행사 사진" 버튼을 켜면 새 탭으로 열립니다.
+- **사진**: 원본은 `images/` 에 두고, `photos` 의 각 항목에 `file`(원본 파일 이름)과 `caption` 을 적습니다. 적은 순서대로 사진 구역에 모두 보이고, 누르면 크게 보며 화살표·키보드·밀기로 넘겨 봅니다. 사진을 더하거나 바꾼 뒤에는 `npm run photos` 로 웹용 사진(`photos/`)을 만든 다음 빌드합니다. 페이지는 사진을 `site.config.mjs` 의 `photos.baseUrl` 에서 불러옵니다. 기본값은 이 저장소의 `photos/` 를 jsDelivr 로 내보내는 주소라서 **`photos/` 가 GitHub `main` 에 올라가 있어야** 실제 페이지에 사진이 보입니다. 다른 곳에 올렸다면 `C4K_PHOTO_BASE=https://…/photos npm run build` 로 빌드합니다. `gallery.show: false` 로 바꾸면 사진 구역과 메뉴가 빠집니다.
 - **첫 화면 버튼**: "전체 발표 다시 보기"와 "행사 사진" 버튼은 지금 꺼 두었습니다. `heroButtons` 아래 두 줄의 `#` 를 지우면 다시 나옵니다. "행사 사진"은 `gallery.url` 이 비어 있으면 눌리지 않으니 주소를 먼저 채워 주세요.
 - **오시는 길 지도**: `venue.map` 의 `lat`·`lon`(위도·경도)에 맞춰 오픈스트리트맵을 넣습니다. `span` 을 줄이면 더 확대됩니다. 지도는 방문자가 그 구역 가까이 내려왔을 때 openstreetmap.org 에서 불러옵니다.
 - **연사 사진**: `people` 항목에 `photo:` 주소를 넣으면 이름 첫 글자 대신 사진이 보입니다.
@@ -96,11 +98,14 @@ http://localhost:4173/preview/ 에서 봅니다. 파일을 고치면 자동으�
 ```
 content/          내용 (YAML)
 assets/           키비주얼과 로고. kv-square.jpg 는 원본, 페이지는 kv-square.webp 를 씁니다
+images/           행사 사진 원본
+photos/           npm run photos 가 만든 웹용 사진과 photos.json. 직접 고치지 않습니다
 src/css/          스타일. base.css 는 공통, 나머지는 페이지별
 src/js/embed.js   동작 스크립트 (두 페이지가 같이 씁니다)
 src/templates/    YAML을 HTML로 바꾸는 템플릿
 tools/build.mjs   빌드
 tools/dev.mjs     미리보기 서버
+tools/photos.mjs  사진 줄이기
 dist/             빌드 결과. *.embed.html 이 믹스온에 붙여 넣는 파일
 ```
 

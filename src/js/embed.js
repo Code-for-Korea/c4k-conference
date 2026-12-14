@@ -139,10 +139,6 @@
     var it = items[idx];
     m.querySelector('[data-c4kc-count]').textContent = idx + 1 + ' / ' + items.length;
     m.querySelector('[data-c4kc-cap]').textContent = it.getAttribute('data-caption') || '';
-    var dl = m.querySelector('[data-c4kc-dl]');
-    var src = it.getAttribute('data-src');
-    dl.hidden = !src;
-    if (src) dl.href = src;
     all(m, '.c4kc-lb-th').forEach(function (th, i) {
       if (i === idx) {
         th.setAttribute('aria-current', 'true');
@@ -152,6 +148,34 @@
     });
     api.photo = idx;
     api.photos = items.length;
+    // 앞뒤 사진을 미리 받아 두어 넘길 때 바로 보이게 합니다.
+    [1, -1].forEach(function (d) {
+      var near = items[(idx + d + items.length) % items.length];
+      var s = near && near.getAttribute('data-src');
+      if (s) new Image().src = s;
+    });
+  }
+
+  function stepPhoto(r, d) {
+    var n = (api.photo + d + api.photos) % api.photos;
+    go(r, 'photo-' + (n + 1));
+  }
+
+  // 휴대전화에서 사진을 옆으로 밀어 넘깁니다.
+  function onTouchStart(ev) {
+    var r = root();
+    var m = r && openModal(r);
+    api.touch = m && m.hasAttribute('data-c4kc-lb') && ev.touches.length === 1 ? { x: ev.touches[0].clientX, y: ev.touches[0].clientY } : null;
+  }
+  function onTouchEnd(ev) {
+    var t = api.touch;
+    api.touch = null;
+    if (!t || !ev.changedTouches.length) return;
+    var dx = ev.changedTouches[0].clientX - t.x;
+    var dy = ev.changedTouches[0].clientY - t.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var r = root();
+    if (r && openModal(r)) stepPhoto(r, dx < 0 ? 1 : -1);
   }
 
   // id 에 맞는 창을 엽니다. 맞는 창이 없으면 false.
@@ -307,8 +331,7 @@
     } else if (el.hasAttribute('data-c4kc-copy')) {
       copyLink(el);
     } else if (el.hasAttribute('data-c4kc-step')) {
-      var n = (api.photo + Number(el.getAttribute('data-c4kc-step')) + api.photos) % api.photos;
-      go(r, 'photo-' + (n + 1));
+      stepPhoto(r, Number(el.getAttribute('data-c4kc-step')));
     } else if (el.hasAttribute('data-c4kc-more')) {
       toggleMore(el);
     } else if (el.hasAttribute('data-c4kc-yt')) {
@@ -337,8 +360,7 @@
     }
     if (m.hasAttribute('data-c4kc-lb') && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) {
       ev.preventDefault();
-      var n = (api.photo + (ev.key === 'ArrowLeft' ? -1 : 1) + api.photos) % api.photos;
-      go(r, 'photo-' + (n + 1));
+      stepPhoto(r, ev.key === 'ArrowLeft' ? -1 : 1);
       return;
     }
     if (ev.key === 'Tab') {
@@ -398,6 +420,8 @@
   if (first) {
     document.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
+    document.addEventListener('touchstart', onTouchStart, { passive: true });
+    document.addEventListener('touchend', onTouchEnd, { passive: true });
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     window.addEventListener(

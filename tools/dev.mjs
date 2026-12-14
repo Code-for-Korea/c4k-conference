@@ -40,8 +40,8 @@ http
       return;
     }
     if (rel.endsWith('/')) rel += 'index.html';
-    // /assets/… 는 저장소의 assets 폴더에서, 나머지는 dist 에서 꺼냅니다.
-    const base = rel.startsWith('/assets/') ? ROOT : DIST;
+    // /assets/… 와 /photos/… 는 저장소의 폴더에서, 나머지는 dist 에서 꺼냅니다.
+    const base = rel.startsWith('/assets/') || rel.startsWith('/photos/') ? ROOT : DIST;
     const file = path.join(base, rel);
     if (!file.startsWith(base + path.sep)) {
       res.writeHead(403).end();
@@ -63,11 +63,11 @@ http
   .listen(PORT, () => console.log(`미리보기  http://localhost:${PORT}/preview/`));
 
 let timer;
-for (const dir of ['content', 'src', 'assets']) {
+for (const dir of ['content', 'src', 'assets', 'photos']) {
   (async () => {
     for await (const ev of watch(path.join(ROOT, dir), { recursive: true })) {
       clearTimeout(timer);
       timer = setTimeout(() => rebuild(ev.filename), 120);
     }
-  })();
+  })().catch(() => {}); // 폴더가 없으면(아직 npm run photos 전) 지켜보지 않습니다
 }
