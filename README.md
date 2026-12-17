@@ -128,6 +128,8 @@ dist/             빌드 결과. *.embed.html 이 믹스온에 붙여 넣는 파
 
 다시 낼 때는 둘 다 `true` 로 바꾸고 빌드합니다. 회차 기록은 `content/editions.yaml`, 소개 페이지 글은 `content/about.yaml` 에 그대로 있습니다.
 
+행사 사진 구역도 꺼 두었습니다(`content/conference-2026.yaml` 의 `gallery.show: false`). 사진 삭제 요청이 왔을 때 지우기 쉬운 방식으로 사진 보관을 정리한 뒤 다시 켭니다. 사진 목록(`photos`)과 `photos/` 폴더는 그대로 있습니다.
+
 ## 아티팩트 미리보기 (claude.ai)
 
 믹스온에 올리기 전에 웹에서 함께 볼 수 있도록 미리보기를 claude.ai 아티팩트로 올려 두었습니다.

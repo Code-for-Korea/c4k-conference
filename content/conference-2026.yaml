@@ -113,7 +113,7 @@ sessions:
         role: 서울대 정치외교학부 교수 · 국가인공지능전략위 민주주의 분과장
     summary: ~
     video: published
-    youtube: "yWtnedtk0as"
+    youtube: "bH7OTc1-P1I"
     slides: none
 
   - id: public-data
@@ -185,7 +185,8 @@ sessions:
       - name: 김유나
         role: 전국미디어센터협의회 모두의 AI 라운지
     summary: 하차 지점부터 도착 승강장까지 한 화면으로 보는 AI 지하철 환승 안내
-    video: pending
+    video: published
+    youtube: "FFxg20IfKeA"
     slides: published
     slidesUrl: https://docs.google.com/presentation/d/1gkxDpmYWCBLZtBW1nOjEPqIFY1_RLWyH/edit?rtpof=true&sd=true
 
@@ -229,7 +230,7 @@ sessions:
         role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
     summary: 이주 희망자에게 AI가 이주 전 과정을 지원하는 디지털 정착 플랫폼
     video: published
-    youtube: "2nBbqDeNHbE"
+    youtube: "ekRoSIlSu9U"
     slides: none
 
   - id: senior-mind-care
@@ -242,7 +243,7 @@ sessions:
         role: 민관협력 지원 플랫폼 활용 디지털 사회혁신 서비스
     summary: 요양원·데이케어센터의 초기 치매 시니어를 위한 미술활동 기반 AI 인지 프로그램
     video: published
-    youtube: "0XcF5AWxEXU"
+    youtube: "c0MqHFZTIgQ"
     slides: none
 
   - id: kiosk-for-all
@@ -337,8 +338,9 @@ sessions:
 # gallery.show  false 면 사진 구역, 메뉴의 "사진", 크게 보기가 통째로 빠집니다.
 # gallery.url   사진을 올려 둔 다른 곳(앨범 등)의 주소. show 가 false 일 때 첫 화면의
 #               "행사 사진" 버튼이 이 주소를 새 탭으로 엽니다.
+# 지금은 꺼 두었습니다. 사진 삭제 요청이 왔을 때 지우기 쉬운 방식으로 사진 보관을 정리한 뒤 다시 켭니다.
 gallery:
-  show: true
+  show: false
   url: ""
 
 photos:
